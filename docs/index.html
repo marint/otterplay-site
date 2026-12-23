@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0F1B">
+<meta name="description" content="How to set up and use Otterplay: discover servers, add a folder to your library, play, subtitles, TV, and privacy.">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<title>Otterplay — Documentation</title>
+</head>
+<body>
+<style>
+  :root {
+    --ink:#E8EEF7; --ink-soft:#AEBED4; --ink-mute:#7C8DA6;
+    --ground:#0A0F1B; --ground-2:#0D1524; --panel:#121C2E; --panel-2:#17233A;
+    --line:#223049; --line-soft:#1A2740;
+    --sky:#6398F6; --indigo:#2458E8; --online:#34D399; --amber:#FBBF24;
+    --grad:linear-gradient(135deg,#2E6EF8 0%,#2458E8 55%,#0C1F77 100%);
+    --f-display:-apple-system,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;
+    --f-body:-apple-system,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+    --f-mono:"SF Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+    --step:16px;
+  }
+  @media (prefers-color-scheme: light){ :root{
+    --ink:#101a2b;--ink-soft:#3c4c66;--ink-mute:#5f708c;--ground:#F4F7FC;--ground-2:#EDF2F9;
+    --panel:#FFFFFF;--panel-2:#F6F9FD;--line:#DCE5F1;--line-soft:#E7EEF7;
+  --sky:#2458E8;}}
+  :root[data-theme="dark"]{ --ink:#E8EEF7;--ink-soft:#AEBED4;--ink-mute:#7C8DA6;--ground:#0A0F1B;--ground-2:#0D1524;--panel:#121C2E;--panel-2:#17233A;--line:#223049;--line-soft:#1A2740; }
+  :root[data-theme="light"]{ --ink:#101a2b;--ink-soft:#3c4c66;--ink-mute:#5f708c;--ground:#F4F7FC;--ground-2:#EDF2F9;--panel:#FFFFFF;--panel-2:#F6F9FD;--line:#DCE5F1;--line-soft:#E7EEF7;--sky:#2458E8; }
+
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--f-body); font-size:var(--step); line-height:1.68; -webkit-font-smoothing:antialiased; }
+  a { color:var(--sky); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  code { font-family:var(--f-mono); font-size:.88em; background:var(--panel-2); border:1px solid var(--line-soft); border-radius:6px; padding:1px 6px; color:var(--ink); }
+  pre { font-family:var(--f-mono); font-size:.86rem; line-height:1.6; background:var(--ground-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; }
+  pre code { background:none; border:0; padding:0; }
+  ::selection { background:rgba(56,189,248,.28); }
+
+  header { position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(14px); background:color-mix(in oklab,var(--ground) 78%,transparent); border-bottom:1px solid var(--line-soft); }
+  .nav { width:min(1140px,92vw); margin-inline:auto; display:flex; align-items:center; gap:26px; height:66px; }
+  .brand { display:flex; align-items:center; gap:11px; font-family:var(--f-display); font-weight:750; letter-spacing:-.02em; font-size:1.12rem; color:var(--ink); }
+  .brand img { width:30px; height:30px; border-radius:9px; }
+  .nav .spacer { flex:1; }
+  .nav a.link { color:var(--ink-soft); font-size:.95rem; font-weight:500; }
+  .nav a.link:hover { color:var(--ink); text-decoration:none; }
+  .btn { display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:.92rem; padding:9px 16px; border-radius:11px; }
+  .btn-ghost { border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover { border-color:var(--sky); text-decoration:none; }
+
+  .layout { width:min(1140px,92vw); margin:0 auto; display:grid; grid-template-columns:236px 1fr; gap:52px; padding-block:48px 80px; align-items:start; }
+  @media (max-width:880px){ .layout{ grid-template-columns:1fr; gap:8px; } .toc{ position:static !important; display:none; } }
+
+  .toc { position:sticky; top:90px; }
+  .toc .lbl { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); font-weight:600; margin:0 0 14px; }
+  .toc ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; border-left:1px solid var(--line); }
+  .toc a { display:block; padding:6px 0 6px 16px; margin-left:-1px; border-left:2px solid transparent; color:var(--ink-soft); font-size:.92rem; }
+  .toc a:hover { color:var(--ink); text-decoration:none; }
+  .toc a.on { color:var(--sky); border-left-color:var(--sky); font-weight:600; }
+
+  article { max-width:70ch; }
+  article > h1 { font-family:var(--f-display); font-size:2.3rem; font-weight:800; letter-spacing:-.02em; margin:0 0 8px; line-height:1.08; }
+  .subtitle { color:var(--ink-soft); font-size:1.08rem; margin:0 0 8px; }
+  article h2 { font-family:var(--f-display); font-size:1.5rem; font-weight:700; letter-spacing:-.015em; margin:52px 0 4px; padding-top:14px; scroll-margin-top:86px; }
+  article h2:first-of-type { margin-top:40px; }
+  article h3 { font-family:var(--f-display); font-size:1.08rem; font-weight:650; margin:26px 0 2px; }
+  article p { color:var(--ink-soft); }
+  article ul, article ol { color:var(--ink-soft); padding-left:22px; }
+  article li { margin:6px 0; }
+  article li::marker { color:var(--ink-mute); }
+  hr { border:0; border-top:1px solid var(--line-soft); margin:44px 0 0; }
+
+  .eyebrow { font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--sky); font-weight:600; }
+  .callout { display:flex; gap:13px; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--sky); border-radius:12px; padding:15px 17px; margin:22px 0; }
+  .callout svg { width:20px; height:20px; color:var(--sky); flex:none; margin-top:2px; }
+  .callout p { margin:0; font-size:.95rem; color:var(--ink-soft); }
+  .callout.warn { border-left-color:var(--amber); }
+  .callout.warn svg { color:var(--amber); }
+
+  .status-legend { display:flex; flex-direction:column; gap:10px; margin:18px 0; }
+  .status-legend div { display:flex; align-items:center; gap:12px; font-size:.95rem; color:var(--ink-soft); }
+  .sd { width:10px; height:10px; border-radius:50%; flex:none; }
+  .sd.on{ background:var(--online); box-shadow:0 0 0 3px color-mix(in oklab,var(--online) 20%,transparent);}
+  .sd.wait{ background:var(--amber);} .sd.off{ background:var(--ink-mute);}
+
+  .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; max-width:none; margin:26px 0; }
+  @media (max-width:640px){ .shots { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:68%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; } }
+  .shot { margin:0; scroll-snap-align:center; }
+  .shot img { display:block; width:100%; height:auto; border-radius:20px; border:1px solid var(--line); }
+  .shot figcaption { margin-top:12px; text-align:center; font-size:.88rem; color:var(--ink-mute); }
+
+  footer { border-top:1px solid var(--line-soft); }
+  .foot { width:min(1140px,92vw); margin-inline:auto; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-block:32px 40px; align-items:center; }
+  .foot .muted { color:var(--ink-mute); font-size:.86rem; }
+  .foot .links { display:flex; gap:20px; } .foot .links a{ color:var(--ink-soft); font-size:.9rem; }
+  .theme-toggle { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--ink-soft); cursor:pointer; transition:color .2s ease, border-color .2s ease; }
+  .theme-toggle:hover { color:var(--ink); border-color:var(--sky); }
+  .theme-toggle svg { width:18px; height:18px; }
+  .theme-toggle .moon, .theme-toggle .sun { display:none; }
+  :root[data-theme="dark"] .theme-toggle .moon { display:block; }
+  :root[data-theme="light"] .theme-toggle .sun { display:block; }
+  .brand .ct { color: #3464E6; }
+</style>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="/">
+      <img src="/assets/otter-tile-128.png" width="30" height="30" alt="" aria-hidden="true">
+      <span class="name">Otter<span class="ct">play</span></span>
+    </a>
+    <div class="spacer"></div>
+    <a class="link" href="/">Home</a>
+    <a class="link" href="/#features">Features</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents">
+    <p class="lbl">Documentation</p>
+    <ul>
+      <li><a href="#start" class="on">Getting started</a></li>
+      <li><a href="#servers">Adding a server</a></li>
+      <li><a href="#smb">SMB &amp; NFS shares</a></li>
+      <li><a href="#browsing">Browsing &amp; library</a></li>
+      <li><a href="#import">Importing files</a></li>
+      <li><a href="#playback">Playback</a></li>
+      <li><a href="#subtitles">Subtitles</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#audiobooks">Audiobooks &amp; music</a></li>
+      <li><a href="#tv">On the TV</a></li>
+      <li><a href="#limitations">Known limitations</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+  </nav>
+
+  <article>
+    <span class="eyebrow">Docs</span>
+    <h1>Otterplay documentation</h1>
+    <p class="subtitle">Everything you need to stream your home videos from the servers on your network.</p>
+
+    <h2 id="start">Getting started</h2>
+    <p>Otterplay plays video from media servers on your local network &mdash; a NAS, a DLNA/UPnP media server, a plain shared folder over SMB, or an NFS export. There's no account and nothing to configure in the cloud.</p>
+    <ol>
+      <li>Install Otterplay on your phone, tablet, or TV.</li>
+      <li>Make sure the device is on the <strong>same Wi-Fi network</strong> as your server.</li>
+      <li>Open the app &mdash; the <strong>Servers</strong> tab lists what it finds. Tap one to start browsing.</li>
+    </ol>
+    <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><p>Local network access is required. On first launch, allow Otterplay to find devices on your local network when prompted &mdash; without it, discovery can't see your servers.</p></div>
+
+    <h2 id="servers">Adding a media server</h2>
+    <h3>Automatic discovery</h3>
+    <p>Open the <strong>Servers</strong> tab and Otterplay scans for DLNA/UPnP, SMB and NFS servers. Found servers appear under <em>&ldquo;Found on your network.&rdquo;</em> Tap one to add it and jump straight into browsing.</p>
+    <h3>Adding by address</h3>
+    <p>If a server doesn't advertise itself, add it manually with <strong>Add media server</strong> and enter its address &mdash; an IP like <code>192.168.1.20</code>, or the full URL if it uses a non-standard port, for example:</p>
+    <pre><code>http://192.168.1.20:8200/rootDesc.xml</code></pre>
+    <p>Otterplay reads the server's name and content from the address, so you only ever type it once.</p>
+    <h3>Server status</h3>
+    <p>Each saved server shows a status dot:</p>
+    <div class="status-legend">
+      <div><span class="sd on"></span> <span><strong>Online</strong> &mdash; reachable and ready to browse.</span></div>
+      <div><span class="sd wait"></span> <span><strong>Checking</strong> &mdash; Otterplay is probing it now.</span></div>
+      <div><span class="sd off"></span> <span><strong>Not reachable</strong> &mdash; off or asleep. This is a normal state, not an error.</span></div>
+    </div>
+    <p>If a server comes back at a different IP address, Otterplay recognises it by its identity and reconnects automatically &mdash; you don't need to re-add it.</p>
+
+    <h2 id="smb">SMB &amp; NFS shares</h2>
+    <p>SMB (Windows / macOS file sharing, and most NAS boxes) is supported for both browsing and playback. Discovered SMB servers appear alongside DLNA ones.</p>
+    <h3>Signing in</h3>
+    <p>Otterplay tries <strong>guest access first</strong>. If the share needs credentials, a sign-in card appears:</p>
+    <ul>
+      <li>Enter your <strong>username</strong> and <strong>password</strong>, or choose <strong>Connect as guest</strong>.</li>
+      <li>Turn on <strong>Remember on this device</strong> to store them for next time.</li>
+    </ul>
+    <div class="callout warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><p>Saved credentials are kept in the device's secure keychain (iOS Keychain / Android Keystore) &mdash; never in plain storage, never uploaded, and never written into your history or logs.</p></div>
+
+    <h3>NFS exports</h3>
+    <p>NFS shares are discovered and browsed just like SMB, but with no sign-in &mdash; NFS uses host-based access, so there's nothing to type. Tap the share and start browsing. On some servers (notably macOS), playback is most reliable for files at the share's top level; for deeply-nested folders, SMB is the more robust choice.</p>
+
+    <h2 id="browsing">Browsing &amp; the library</h2>
+    <p>The <strong>Servers</strong> tab lists the servers you've added. Tap one to walk its folders; each level shows folders and playable videos. A server that's unreachable simply won't open &mdash; the others stay browsable.</p>
+    <h3>Your library</h3>
+    <p>The home screen is your <strong>library</strong> &mdash; a wall of thumbnails, so you can start watching without digging through folders. To fill it, <strong>add folders to your library</strong>: browse into a folder on a server and add it. Otterplay indexes that folder's videos and keeps them on the home screen, ready to play. Folder browsing stays available whenever you want it.</p>
+
+    <h2 id="import">Files on your device and in the cloud</h2>
+    <p>No server needed: on a phone or tablet, tap <strong>Import files</strong> (the <strong>+</strong> in the Library, or on the Servers tab) and pick videos, audio, PDF or EPUB files. The system's own picker also reaches iCloud Drive, Google Drive, Dropbox and others, so Otterplay never asks for those accounts.</p>
+    <h3>Turning on Google Drive, Dropbox and others</h3>
+    <p>On <strong>iPhone and iPad</strong>, iCloud Drive is there from the start. Others are turned on once, in Apple's <strong>Files</strong> app:</p>
+    <ol>
+      <li>Install the service's own app and sign in to it.</li>
+      <li>Open <strong>Files</strong> and tap <strong>Browse</strong>.</li>
+      <li>Tap <strong>&bull;&bull;&bull;</strong>, then <strong>Edit</strong> (<strong>Edit Sidebar</strong> on iPad).</li>
+      <li>Switch the service on under <strong>Locations</strong>.</li>
+    </ol>
+    <p>The same steps are in <a href="https://support.apple.com/en-us/102238">Apple's guide</a>. On <strong>Android</strong> there is nothing to turn on: a service whose app is installed and signed in is in the picker's side menu, if it supports it.</p>
+    <h3>From another app</h3>
+    <p>It works the other way too: in another app, choose <strong>Share</strong> or <strong>Open in</strong> and pick Otterplay.</p>
+    <p>Imported files are copied to Otterplay, so they play offline and take up space on the device. Long-press one in the library to remove it; the original stays where it was.</p>
+
+    <h2 id="playback">Playback</h2>
+    <p>Tap any video to play. The player keeps controls out of the way and brings them back on a tap.</p>
+    <ul>
+      <li><strong>Skip</strong> &mdash; the <code>&minus;10</code> / <code>+10</code> buttons, or <strong>double-tap</strong> the left or right side of the screen.</li>
+      <li><strong>Speed</strong> &mdash; from <code>0.5&times;</code> to <code>2&times;</code>.</li>
+      <li><strong>Fit / fill</strong> &mdash; switch between letterboxed (whole frame) and filled (cropped to the screen). Pinch to zoom as well.</li>
+    </ul>
+    <p>On phone and tablet, video plays full-screen in landscape.</p>
+    <h3>Resume</h3>
+    <p>Otterplay remembers where you stopped, per video, on that device. Continue-watching titles sit at the top of the home screen with the time remaining &mdash; tap to pick up exactly where you left off.</p>
+
+    <h2 id="subtitles">Subtitles</h2>
+    <p>Both <strong>embedded</strong> subtitle tracks and external <strong>sidecar <code>.srt</code></strong> files are supported. Open the subtitle control in the player to see every available track and switch, or turn subtitles off, mid-playback.</p>
+    <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M14 15h3M7 11h2M12 11h5"/></svg><p>For a sidecar subtitle to be picked up, keep it next to the video with a matching name, e.g. <code>Holiday.mkv</code> and <code>Holiday.srt</code>.</p></div>
+
+    <h2 id="books">Books</h2>
+    <p>On a phone or tablet, Otterplay also reads <strong>EPUB</strong> and <strong>PDF</strong> books from your servers. Tap one in a folder to open it. To see your books in the library as well, turn on <strong>Include books</strong>: on the Home screen when you first start, or later in <strong>Settings</strong>. They get a section of their own, and a book shows its cover once you have opened it.</p>
+    <div class="shots">
+      <figure class="shot"><img src="/assets/books-library.jpg" width="598" height="1300" loading="lazy" alt="The library on a phone: nine classic books shown by their covers"><figcaption>Your books, by their covers</figcaption></figure>
+      <figure class="shot"><img src="/assets/books-reader.jpg" width="598" height="1300" loading="lazy" alt="The first page of Alice&rsquo;s Adventures in Wonderland in the reader"><figcaption>Turn pages with a tap or a swipe</figcaption></figure>
+      <figure class="shot"><img src="/assets/audiobook-chapters.jpg" width="598" height="1300" loading="lazy" alt="The chapter list of an audiobook, with the current chapter highlighted"><figcaption>Audiobooks, chapter by chapter</figcaption></figure>
+    </div>
+    <ul>
+      <li><strong>Turning pages</strong> &mdash; tap the left or right side of the screen, or swipe. Tap the middle to show the controls.</li>
+      <li><strong>Text size</strong> &mdash; <code>A&minus;</code> and <code>A+</code>. The pages are laid out again and your place is kept.</li>
+      <li><strong>Pages or scrolling</strong> &mdash; the button beside the text size switches between pages and one long column.</li>
+      <li><strong>Contents</strong> &mdash; the list button in an EPUB jumps to a chapter.</li>
+      <li><strong>PDFs</strong> open as pages or, when the file contains text, as text at your own size. On Android the text view needs Android 15 or newer.</li>
+    </ul>
+    <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><p>Copy-protected (DRM) books open only in the seller's own app. For free books without protection, try <a href="https://www.gutenberg.org">Project Gutenberg</a>.</p></div>
+
+    <h2 id="audiobooks">Audiobooks &amp; music</h2>
+    <p>If you only read or listen, turn off <strong>Include videos</strong> in Settings: the library then shows no videos, and they still play from the <strong>Servers</strong> tab.</p>
+    <p>Audio files play in the same player and go on playing when you lock the screen. Turn on <strong>Include audio files</strong> to have them in the library.</p>
+    <ul>
+      <li><strong>Chapters</strong> &mdash; when the file has them, as <code>.m4b</code> audiobooks usually do, the list button shows every chapter and jumps to the one you tap.</li>
+      <li><strong>Resume</strong> &mdash; your place is kept, just as with videos.</li>
+    </ul>
+    <p>An audiobook split into several files plays one file at a time. A single <code>.m4b</code> is easier to listen to; <a href="https://librivox.org">LibriVox</a> offers many free ones.</p>
+
+    <h2 id="tv">On the big screen</h2>
+    <p>Otterplay runs natively on <strong>Apple TV</strong> and <strong>Android TV</strong>. The interface is built for a remote: focus moves with the D-pad, playback controls are reachable without a touchscreen, and the same servers and resume points carry over from your phone.</p>
+
+    <h2 id="limitations">Known limitations</h2>
+    <ul>
+      <li><strong>NFS is environment-dependent.</strong> NFS browsing works in many setups, but some servers or networks don't cooperate &mdash; most often on <strong>Android</strong>. If an NFS share won't browse or play, add the same folder over <strong>SMB</strong> instead.</li>
+      <li><strong>Deeply-nested NFS folders.</strong> Files at an NFS share's top level play reliably; videos buried several folders deep may not. SMB handles deep folders more robustly.</li>
+    </ul>
+
+    <h2 id="privacy">Privacy</h2>
+    <ul>
+      <li><strong>No account, no cloud.</strong> Otterplay talks only to the servers on your own network.</li>
+      <li><strong>No tracking.</strong> There's no analytics calling home.</li>
+      <li><strong>Credentials stay local.</strong> SMB passwords live only in the platform secure store on that device.</li>
+    </ul>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <h3>My server doesn't appear</h3>
+    <ul>
+      <li>Confirm the device and the server are on the <strong>same Wi-Fi</strong> (and not on a &ldquo;guest&rdquo; network that blocks local traffic).</li>
+      <li>Check that <strong>local network permission</strong> is granted (in the OS settings for Otterplay).</li>
+      <li>Some servers are slow to advertise &mdash; give discovery a few seconds, or add the server by address.</li>
+    </ul>
+    <h3>A video plays sound but shows a black picture</h3>
+    <ul>
+      <li>Make sure you're on a current build. If it persists on one specific file, its codec may need a transcoding server &mdash; try a different title to isolate it.</li>
+    </ul>
+    <h3>SMB sign-in keeps reappearing</h3>
+    <ul>
+      <li>Double-check the username/password and that the share allows your account. If the NAS was asleep, wake it and retry &mdash; a sleeping server can look like an auth failure.</li>
+    </ul>
+
+    <hr>
+    <p style="color:var(--ink-mute); font-size:.9rem; margin-top:22px;">Otterplay is in active development &mdash; features and screens are evolving.</p>
+  </article>
+</div>
+
+<footer>
+  <div class="foot">
+    <span class="muted">&copy; 2026 Otterplay &middot; Free &amp; private</span>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/#features">Features</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A8 8 0 1 1 11.2 3a6.2 6.2 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Minimal theme switch: follow the OS. A manual toggle applies for this session
+  // only — nothing is stored on the device and no network calls are made.
+  (function () {
+    var root = document.documentElement, chosen = false;
+    function osTheme(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+    function apply(t){ root.setAttribute('data-theme', t); }
+    apply(osTheme());
+    try { window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(e){ if(!chosen) apply(e.matches?'light':'dark'); }); } catch(e){}
+    document.addEventListener('click', function(ev){
+      var b = ev.target.closest && ev.target.closest('.theme-toggle'); if(!b) return;
+      chosen = true;
+      apply(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+  })();
+</script>
+<script>
+  // Highlight the current section in the TOC as you scroll (no external calls).
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var map = {};
+    links.forEach(function (a) { var id = a.getAttribute('href').slice(1); map[id] = a; });
+    var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('on'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { io.observe(s); });
+  })();
+</script>
+
+</body>
+</html>
